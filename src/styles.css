@@ -1,0 +1,73 @@
+/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Bytesized&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
+
+:root {
+    --rich-black: #0b1a1eff;
+    --gunmetal: #11272D;
+    --bright-pink-crayola: #ef476fff;
+    --emerald: #06d6a0ff;
+    --honolulu-blue: #007cbeff;
+    --snow: #fbf5f3ff;
+}
+
+* {
+    background-color: var(--rich-black);
+    color: var(--snow);
+    font-family: 'Lato', sans-serif;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    width: 100vw;
+}
+
+button {
+    border: none;
+    color: var(--snow);
+    display: inline-block;;
+    border-radius: 8px;
+    cursor: pointer;
+
+    background-color: var(--snow) !important;
+    color: var(--rich-black) !important;
+}
+
+button.action {
+    color: var(--snow) !important;
+    background-color: var(--honolulu-blue) !important;
+}
+
+.text-dimmed {
+    opacity: 0.4;
+}
+
+
+.post, .post * {
+    background-color: var(--gunmetal);
+}
+
+.post {
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    max-width: 400px;
+    word-wrap: break-word;
+}
+
+.post>header {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    gap: 16px;
+}
+
+.post>header>.user-avatar {
+    background-color: var(--rich-black);
+    border-radius: 8px;
+}
+
+.post>header>.user-name {
+    display: flex;
+    flex-direction: column;
+}

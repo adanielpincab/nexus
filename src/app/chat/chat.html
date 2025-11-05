@@ -1,0 +1,15 @@
+<main>
+    <header class="chat-header">
+        <h1>{{ chatId }}</h1>
+    </header>
+    <section class="messages">
+        <div *ngFor="let message of messages" class="message {{ message.senderPub === userPub ? 'sentByMe' : '' }}">
+            <img *ngIf="message.senderPub !== userPub" class="avatar" src="https://robohash.org/{{ message.senderPub }}.png" alt="Avatar">
+            <span class="content">{{ message.text }}</span>
+        </div>
+    </section>
+    <footer class="message-input">
+        <input type="text" placeholder="Nuevo mensaje..." [(ngModel)]="messageText" />
+        <button (click)="sendMessage()">Enviar</button>
+    </footer>
+</main>

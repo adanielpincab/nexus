@@ -1,0 +1,35 @@
+main {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+.message {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 12px;
+    width: 90vw;
+}
+
+.avatar {
+    height: 40px;
+    width: 40px;
+}
+
+.content {
+    background-color: var(--gunmetal);
+    display: flex;
+    padding: 16px 8px;
+    border-radius: 8px;
+}
+
+.message.sentByMe {
+    justify-content: flex-end;
+}
+
+.message.sentByMe .content {
+    background-color: var(--honolulu-blue);
+    color: var(--snow);
+}

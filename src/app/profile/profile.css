@@ -1,0 +1,66 @@
+main {
+    display: flex;
+    justify-content: center;
+}
+
+article {
+    width: 50%;
+}
+
+.profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: stretch;
+}
+
+.profile-header textarea {
+    margin-top: 8px;
+    margin-bottom: 8px;
+    padding: 8px;
+    border: none;
+    background-color: var(--gunmetal);
+    resize: none;
+    border-radius: 8px;
+}
+
+.profile-header>div {
+    display: flex;
+    align-items: center;
+}
+
+.profile-picture {
+    height: 100px;
+    width: 100px;
+}
+
+.public-key {
+    display: flex;
+    word-break: break-all;
+    font-size: 0.8rem;
+}
+
+.public-key iconify-icon {
+    margin-right: 4px;
+}
+
+.name-and-button {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.name-and-button .name {
+    flex-basis: auto;
+}
+
+.name-and-button button {
+    padding: 10px;
+    width: 200px;
+}
+
+.profile-header .alias {
+    font-size: 1.5rem;
+}

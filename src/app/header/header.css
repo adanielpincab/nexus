@@ -1,0 +1,26 @@
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    box-sizing: border-box;
+    padding: 0 32px;
+}
+
+nav {
+    display: flex;
+    gap: 16px;
+}
+
+.logo {
+    margin: 0;
+}
+
+.logo * {
+    font-family: 'Bytesized', sans-serif;
+    font-size: 2rem;
+}
+
+a {
+    text-decoration: none;
+}

@@ -1,0 +1,48 @@
+<main>
+    <article>
+        <section class="profile-header">
+            <div>
+                <img class="profile-picture" src="https://robohash.org/{{profileData?.pub}}.png" alt="Profile Picture" />
+                <div class="profile-name">
+                    <div class="name-and-button">
+                        <div class="name">
+                            <div class="alias">{{ profileData?.alias }}</div>
+                            <div class="public-key">
+                                <iconify-icon icon="solar:key-square-2-bold-duotone" width="24" height="24"></iconify-icon>
+                                <div class="text-dimmed">{{ profileData?.pub }}</div>
+                            </div>
+                        </div>
+                        @if (loggedIn && (user.is.pub === profileData?.pub)) {
+                            <button class="edit-profile-button {{ editing ? 'action' : '' }}" (click)="editProfile()">
+                                <iconify-icon icon="solar:edit-bold" width="20" height="20"></iconify-icon>
+                                {{ editing ? 'Guardar Cambios' : 'Editar Perfil' }}
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+            @if (editing && (user.is.pub === profileData?.pub)) {
+                <textarea [(ngModel)]="biographyText" class="biography">{{ biographyText }}</textarea>
+            } @else {
+                @if (profileData?.bio) {
+                    <textarea disabled spellcheck="false" class="biography">{{ biographyText }}</textarea>
+                } @else {
+                    <textarea disabled class="biography text-dimmed">Sin biografia.</textarea>
+                }
+            }
+        </section>
+        <section class="user-posts">
+            <div *ngFor="let post of posts" class="post">
+                <header>
+                    <img class="post-author-avatar" [src]="'https://robohash.org/' + post.pub + '.png'" alt="Author Avatar" width="45" height="45"/>
+                    <div class="user-name">
+                        <span class="alias">{{ post.author }}</span>
+                        <span class="pub text-dimmed">{{ post.pub.slice(0, 16) }}</span>
+                    </div>
+                </header>  
+                <p>{{ post.text }}</p>
+            </div>
+        </section>
+    </article>
+    <aside></aside>
+</main>

@@ -1,0 +1,12 @@
+<header>
+    <h2 class="logo"><a routerLink="/home" routerLinkActive="active">Nexus</a></h2>
+    <nav>
+        <a routerLink="/settings" routerLinkActive="active">Ajustes</a>
+        @if (loggedIn) {
+            <a routerLink="/profile/{{ userPub }}" routerLinkActive="active">Perfil ({{ username }})</a>
+            <a routerLink="/logout" routerLinkActive="active">Cerrar Sesion</a>
+        } @else {
+            <a routerLink="/login" routerLinkActive="active">Iniciar sesion</a>
+        }
+    </nav>
+</header>

@@ -1,0 +1,35 @@
+
+<form [formGroup]="loginForm" (ngSubmit)="login()">
+    <h2>Login</h2>
+    <div>
+        <label for="username">Usuario:</label>  
+        <input type="text" formControlName="username" placeholder="Usuario" required>
+    </div>
+    <div>
+        <label for="password">Contraseña:</label>  
+        <input type="password" formControlName="password" placeholder="Contraseña" required>
+    </div>
+    <div *ngIf="loginError" style="color:red">
+        {{ loginError }}
+    </div>
+    <button type="submit">Iniciar sesión</button>
+</form>
+
+<form [formGroup]="registerForm" (ngSubmit)="register()">
+    <h2>Register</h2>
+    <div>
+        <label for="username">Usuario:</label>  
+        <input type="text" formControlName="username" placeholder="Usuario" required>
+    </div>
+    <div>
+        <label for="password">Contraseña:</label>  
+        <input type="password" formControlName="password" placeholder="Contraseña" required>
+    </div>
+    <div *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid" style="color:red">
+        La contraseña debe tener al menos 8 caracteres.
+    </div>
+    <div *ngIf="registerError" style="color:red">
+        {{ registerError }}
+    </div>
+    <button type="submit" [disabled]="registerForm.invalid">Registrarse</button>
+</form>

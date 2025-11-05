@@ -1,0 +1,42 @@
+main {
+    display: flex;
+    justify-content: center;
+}
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+}
+
+.new-post, .new-post * {
+    background-color: var(--gunmetal);
+}
+
+.new-post {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+}
+
+.new-post textarea {
+    outline: none; 
+    resize: none;
+    min-height: 80px;
+    max-height: 200px;
+    padding: 8px;
+    border-radius: 8px;
+    border: none;
+}
+
+.new-post button {
+    align-self: flex-end;
+    padding: 8px 16px;
+}
+
+.login-prompt {
+    margin: 16px;
+    text-align: center;
+}

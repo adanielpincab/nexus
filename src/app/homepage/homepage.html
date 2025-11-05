@@ -1,0 +1,37 @@
+<main>
+    <section class="timeline">
+        @if (user.is){
+            <div class="new-post">
+                <img [src]="'https://robohash.org/' + user.is.pub + '.png'" alt="User Avatar" width="55" height="55"/>
+                <textarea [(ngModel)]="newPostContent" placeholder="Nuevo post..."></textarea>
+                <button (click)="newPost()">Publicar</button>
+            </div>
+        } @else {
+            <div class="login-prompt">¿Algo en mente? <a routerLink="/login" routerLinkActive="active">Inicia sesion y comienza a crear posts.</a></div>
+        }
+        <div *ngFor="let post of postsUI.reverse()" class="post">
+            <header>
+                <a [routerLink]="['/profile', post.pub]">
+                    <img class="post-author-avatar" [src]="'https://robohash.org/' + post.pub + '.png'" alt="Author Avatar" width="45" height="45"/>
+                </a>
+                <div class="user-name">
+                    <span class="alias">{{ post.author }}</span>
+                    <span class="pub text-dimmed">{{ post.pub.slice(0, 16) }}</span>
+                </div>
+            </header>  
+            <p>{{ post.text }}</p>
+        </div>
+    </section>
+    <!--
+    @if (user.is) {
+        <aside class="chats">
+            <header>
+                <h2>Chats</h2>
+                <iconify-icon (click)="createNewPrivateChat()" icon="solar:add-circle-bold" width="20" height="20"></iconify-icon>
+            </header>
+            <div *ngFor="let chat of chats">
+                {{ chat.name }}
+            </div>
+        </aside>
+    }-->
+</main>
